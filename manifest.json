@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "DashCraft.io - Nyan Car",
+  "version": "1.0.0",
+  "description": "Replaces DashCraft engine/slip sounds, race music, skidmarks, and drift smoke with Nyan Cat.",
+  "icons": {
+    "128": "Assets/icon.png"
+  },
+  "action": {
+    "default_icon": "Assets/icon.png",
+    "default_title": "DashCraft.io - Nyan Car"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["Assets/*"],
+      "matches": ["*://dashcraft.io/*", "*://*.dashcraft.io/*"]
+    }
+  ],
+  "content_scripts": [
+    {
+      "matches": ["*://dashcraft.io/*", "*://*.dashcraft.io/*"],
+      "js": ["bridge.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["*://dashcraft.io/*", "*://*.dashcraft.io/*"],
+      "js": ["nyan-car.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    }
+  ]
+}
